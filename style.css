@@ -1,0 +1,247 @@
+:root {
+    /* Refined Palette - Deeper, Moodier */
+    --bg-color: #FDFBF7;
+    /* Warmer, like old paper */
+    --text-color: #333333;
+    /* Soft Black */
+    --accent-color: #8C7B75;
+    /* Muted Taupe/Clay */
+    --secondary-text: #666666;
+    --lines: #E5E0D8;
+    --highlight: #A65E4E;
+    /* Burnt Sienna - subtle warmth */
+    --link-hover: #000000;
+
+    /* Typography */
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Lora', serif;
+
+    /* Spacing */
+    --spacing-sm: 1.5rem;
+    --spacing-md: 3rem;
+    --spacing-lg: 6rem;
+    --spacing-xl: 10rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    font-size: 19px;
+    /* Slightly larger for readability */
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.4s ease;
+}
+
+/* Header - Floating, minimal */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    /* Align text baselines */
+    padding: var(--spacing-md) var(--spacing-lg);
+    position: relative;
+    z-index: 10;
+}
+
+.logo a {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--text-color);
+    letter-spacing: -0.02em;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 3rem;
+}
+
+.main-nav a {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--secondary-text);
+    text-transform: lowercase;
+    /* Stylistic choice */
+    letter-spacing: 0.05em;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--text-color);
+    font-style: italic;
+}
+
+/* Home Layout - Asymmetric/layered */
+.home-container {
+    min-height: 85vh;
+    padding: 0 var(--spacing-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    align-items: center;
+    max-width: 1400px;
+    width: 100%;
+}
+
+.hero-image-container {
+    height: 600px;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    border-radius: 2px;
+    /* Slight softening */
+    /* If image fails, this provides a placeholder */
+    background-color: #F0EBE5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.atmospheric-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+    filter: sepia(20%) contrast(90%);
+    /* Vintage feel */
+    transition: transform 3s ease;
+}
+
+.hero-image-container:hover .atmospheric-image {
+    transform: scale(1.02);
+}
+
+.hero-content {
+    padding-left: var(--spacing-md);
+}
+
+.pre-title {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    margin-bottom: 2rem;
+    font-style: italic;
+    display: block;
+}
+
+.statement {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 3rem;
+    color: var(--text-color);
+    letter-spacing: -0.01em;
+}
+
+.highlight {
+    font-style: italic;
+    color: var(--text-color);
+    /* Keep text color, let style do the work or subtle shift */
+    font-weight: 400;
+}
+
+.sub-statement {
+    font-size: 1.3rem;
+    color: var(--secondary-text);
+    font-weight: 400;
+    max-width: 500px;
+}
+
+/* Inner Pages - Readerly */
+.page-container {
+    max-width: 780px;
+    margin: 8rem auto;
+    padding: 0 2rem;
+}
+
+.page-title {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 3rem;
+    color: var(--text-color);
+    text-align: center;
+}
+
+.text-block p {
+    margin-bottom: 2rem;
+    text-indent: 2rem;
+    /* Classic book indentation */
+    text-align: justify;
+}
+
+.text-block p:first-child {
+    text-indent: 0;
+    font-size: 1.1em;
+    /* Drop cap feel */
+}
+
+/* Footer */
+.site-footer {
+    text-align: center;
+    padding: 4rem 0;
+    font-size: 0.8rem;
+    color: var(--secondary-text);
+    margin-top: 6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+    }
+
+    .hero-content {
+        padding-left: 0;
+        order: 2;
+    }
+
+    .hero-image-container {
+        height: 400px;
+        order: 1;
+    }
+
+    .statement {
+        font-size: 3rem;
+    }
+
+    .site-header {
+        padding: 2rem;
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: center;
+    }
+
+    .main-nav ul {
+        gap: 1.5rem;
+    }
+}
