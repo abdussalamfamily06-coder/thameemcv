@@ -4,58 +4,258 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhammed Thameem | Humanities Scholar</title>
+    <title>Muhammed Thameem Pullathiyil</title>
     <meta name="description"
-        content="Academic researcher working at the intersection of cultural anthropology, religious studies, Islamic studies, and manuscript cultures.">
+        content="Researching anthropology of religion, Islamic intellectual history, and manuscript cultures in South Asia.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Homepage Specific Overrides for Image Layout */
+        body.home-page {
+            background-color: #2f2d2a;
+            /* Warm dark gray to match reference gradient */
+            color: #ffffff;
+            overflow: hidden;
+            /* Prevent scrolling on the cover page */
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            /* Clean sans-serif like the image */
+        }
+
+        .home-cover {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .bg-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+            background-color: #3b3a36;
+        }
+
+        .bg-photo {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 65%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 40%;
+            /* brings the face and shoulders cleanly into view */
+            transform: scale(1.0);
+            animation: slowZoom 40s infinite alternate cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        @keyframes slowZoom {
+            0% {
+                transform: scale(1.0);
+            }
+
+            100% {
+                transform: scale(1.04);
+            }
+        }
+
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Warm gradient blending from dark left to transparent right */
+            background: linear-gradient(90deg, #2a2927 30%, rgba(42, 41, 39, 0.85) 50%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        .content-layer {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding-left: 10vw;
+            box-sizing: border-box;
+        }
+
+        .brand-logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.1;
+            letter-spacing: 0.05em;
+            margin-bottom: 2rem;
+        }
+
+        .brand-nav {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            margin-bottom: 4rem;
+        }
+
+        .brand-nav a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .brand-nav a:hover,
+        .brand-nav a.active {
+            color: #ffffff;
+        }
+
+        .brand-nav .sep {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .main-headline {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.01em;
+            color: #ffffff;
+            margin-bottom: 1.2rem;
+            max-width: 650px;
+        }
+
+        .sub-headline {
+            font-size: 1rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 500px;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            padding: 0.8rem 1.6rem;
+            border-radius: 4px;
+            /* subtle curve like the reference */
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #ffffff;
+            color: #111111;
+            border: 2px solid #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-secondary:hover {
+            border-color: #ffffff;
+        }
+
+        @media (max-width: 900px) {
+            .bg-photo {
+                width: 100%;
+                object-position: center 35%;
+                /* Brings whole face and collar into view */
+            }
+
+            .bg-overlay {
+                background: linear-gradient(180deg, rgba(42, 41, 39, 0.4) 0%, rgba(42, 41, 39, 0.9) 50%, #2a2927 100%);
+            }
+
+            .content-layer {
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                height: 90vh;
+                padding-left: 5vw;
+                padding-right: 5vw;
+                padding-bottom: 2rem;
+            }
+
+            .brand-logo {
+                position: absolute;
+                top: 5vh;
+            }
+
+            .brand-nav {
+                position: absolute;
+                top: 15vh;
+                flex-wrap: wrap;
+                width: 90%;
+            }
+
+            .main-headline {
+                font-size: 2.6rem;
+                margin-top: 30vh;
+                /* space for the absolute header */
+            }
+        }
+    </style>
 </head>
 
-<body>
+<body class="home-page">
 
-    <header class="site-header">
-        <div class="logo">
-            <a href="index.html">M. Thameem</a>
+    <main class="home-cover">
+        <div class="bg-layer">
+            <img src="neuralpony.png" alt="Muhammed Thameem Pullathiyil" class="bg-photo">
+            <div class="bg-overlay"></div>
         </div>
-        <nav class="main-nav">
-            <ul>
-                <li><a href="about.html">Narrative</a></li>
-                <li><a href="research.html">Inquiry</a></li>
-                <li><a href="blog.html">Fragments</a></li>
-                <li><a href="cv.html">Record</a></li>
-                <li><a href="contact.html">Correspondence</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <main class="home-container">
-        <section class="hero">
-            <div class="hero-image-container">
-                <!-- Image will be placed here -->
-                <img src="scholar_desk_atmospheric.png" alt="A quiet desk with manuscripts" class="atmospheric-image">
+        <div class="content-layer">
+            <div class="brand-logo">
+                MUHAMMED<br>THAMEEM<br>PULLATHIYIL
             </div>
-            <div class="hero-content">
-                <p class="pre-title">In the silence of the archive,</p>
-                <h1 class="statement">
-                    Faith, history, and the <br> <span class="highlight">unspoken ethics</span> of the everyday.
-                </h1>
-                <p class="sub-statement">
-                    Reading the margins of the Indian Ocean world. <br>
-                    A conversation between anthropology and tradition.
-                </p>
+
+            <nav class="brand-nav">
+                <a href="index.html" class="active">HOME</a> <span class="sep">|</span>
+                <a href="about.html">ABOUT</a> <span class="sep">|</span>
+                <a href="research.html">RESEARCH</a> <span class="sep">|</span>
+                <a href="writing.html">WRITING</a> <span class="sep">|</span>
+                <a href="cv.html">CV</a> <span class="sep">|</span>
+                <a href="contact.html">CONTACT</a>
+            </nav>
+
+            <h1 class="main-headline">
+                ANTHROPOLOGY<br>OF RELIGION &<br>TRADITION
+            </h1>
+            <p class="sub-headline">
+                Researching Islamic intellectual history and manuscript cultures in South Asia.
+            </p>
+
+            <div class="actions">
+                <a href="research.html" class="btn btn-primary">VIEW RESEARCH</a>
+                <a href="cv.html" class="btn btn-secondary">READ CV</a>
             </div>
-        </section>
+        </div>
     </main>
 
-    <footer class="site-footer">
-        <p>&copy; 2026 Muhammed Thameem. All rights reserved.</p>
-    </footer>
-
-    <script src="script.js"></script>
 </body>
 
 </html>
